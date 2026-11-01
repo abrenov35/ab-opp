@@ -406,8 +406,8 @@ button,.analyze-btn,.primary-btn,.save-btn,.submit-btn,.result-actions button{ba
       <div class="success-icon">
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h2 class="success-title">Opportunité envoyée !</h2>
-      <p class="success-sub">Le contact et l'opportunité ont été transmis à Vertuoza.</p>
+      <h2 class="success-title">Enregistrement effectué</h2>
+      <p class="success-sub">Le résultat de l'envoi à Vertuoza doit être confirmé par AB-OPP.</p>
       <div class="success-meta" id="successMeta"></div>
       <button class="new-btn" id="newBtn">+ Nouvelle opportunité</button>
     </div>
@@ -910,7 +910,7 @@ async function showSuccess(d){
     d.projet?`🔧 ${d.projet}`:'',
   ].filter(Boolean).join('<br>');
   showStep('success');
-  showToast('✅ Opportunité envoyée — création Dropbox traitée par AB-OPP','success',5000);
+  showToast('Avant Yaya enregistré. Envoi Vertuoza non confirmé : vérifiez le statut dans AB-OPP.','neutral',7000);
 }
 
 /* ── MODAL EMAIL ── */
