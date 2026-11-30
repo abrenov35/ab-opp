@@ -290,7 +290,7 @@ button,.analyze-btn,.primary-btn,.save-btn,.submit-btn,.result-actions button{ba
 
 <main class="main">
 
-  <section class="step" id="stepCapture"><div class="required-entry-card"><div class="required-entry-grid"><label>Nom *<input id="quickNom" type="text" placeholder="Nom du client"></label><label>Téléphone *<input id="quickTel" type="tel" placeholder="06 00 00 00 00"></label><label>Téléphone 2<input id="quickTel2" type="tel" placeholder="Facultatif"></label><label>Email *<input id="quickEmail" type="email" placeholder="client@email.fr"></label><label>Email 2<input id="quickEmail2" type="email" placeholder="Facultatif"></label><label class="wide">Adresse *<input id="quickAdresse" type="text" placeholder="N° et rue"></label><label>Code postal *<input id="quickCp" type="text" inputmode="numeric" placeholder="35000"></label><label>Ville *<input id="quickVille" type="text" placeholder="Ville"></label><label class="wide">Projet *<textarea id="quickProjet" maxlength="500" rows="2" placeholder="Décrivez brièvement le projet"></textarea><span id="oppProjectCount" class="opp-project-count">0 / 500</span></label><div class="opp-pj-box"><input id="pjInput" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.gif,.doc,.docx,.xls,.xlsx,.zip,application/pdf,image/*" style="display:none"><span class="opp-pj-info">Facultatif — dépôt dans le dossier Dropbox de l’opportunité.<small>PDF, JPG, PNG, DOC, DOCX, XLS, XLSX — max. 20 Mo/fichier</small></span><div id="pjList" class="pj-list"></div><div id="pjTotal" class="pj-total"></div></div></div></div>
+  <section class="step" id="stepCapture"><div class="required-entry-card"><div class="required-entry-grid"><label>Nom *<input id="quickNom" type="text" placeholder="Nom du client"></label><label>Téléphone *<input id="quickTel" type="tel" placeholder="06 00 00 00 00"></label><label>Téléphone 2<input id="quickTel2" type="tel" placeholder="Facultatif"></label><label>Email *<input id="quickEmail" type="email" placeholder="client@email.fr"></label><label>Email 2<input id="quickEmail2" type="email" placeholder="Facultatif"></label><label class="wide">Adresse *<input id="quickAdresse" type="text" placeholder="N° et rue"></label><label>Code postal *<input id="quickCp" type="text" inputmode="numeric" placeholder="35000"></label><label>Ville *<input id="quickVille" type="text" placeholder="Ville"></label><label class="wide">Projet *<textarea id="quickProjet" maxlength="500" rows="2" placeholder="Décrivez brièvement le projet"></textarea><span id="oppProjectCount" class="opp-project-count">0 / 500</span></label><div class="opp-pj-box"><input id="pjInput" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.gif,.doc,.docx,.xls,.xlsx,.zip,application/pdf,image/*" style="display:none"><span class="opp-pj-info">Les pièces sélectionnées doivent être déposées dans la fiche Avant Yaya après sa création.<small>PDF, JPG, PNG, DOC, DOCX, XLS, XLSX — max. 20 Mo/fichier</small></span><div id="pjList" class="pj-list"></div><div id="pjTotal" class="pj-total"></div></div></div></div>
     <div class="capture-zone active" id="modeText">
       <textarea id="textInput" class="text-area" placeholder="Collez ici un texte, un mail, un message WhatsApp...&#10;&#10;Ex : « Pierre cherche à rénover sa salle de bain à Rennes, rappeler rapidement. 06 12 34 56 78 »" rows="7"></textarea>
     </div>
@@ -407,7 +407,7 @@ button,.analyze-btn,.primary-btn,.save-btn,.submit-btn,.result-actions button{ba
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
       <h2 class="success-title">Opportunité envoyée !</h2>
-      <p class="success-sub">Le contact et l'opportunité ont été transmis à Vertuoza.</p>
+      <p class="success-sub">Transmission du contact et de l’opportunité à Vertuoza demandée.</p>
       <div class="success-meta" id="successMeta"></div>
       <button class="new-btn" id="newBtn">+ Nouvelle opportunité</button>
     </div>
@@ -598,41 +598,6 @@ function removePJ(i){
   S.pjFiles.splice(i,1);
   renderPJList();
 }
-
-async function pjToBase64(file){
-  return new Promise((res,rej)=>{
-    const r = new FileReader();
-    r.onload = e => res(e.target.result.split(',')[1]);
-    r.onerror = rej;
-    r.readAsDataURL(file);
-  });
-}
-
-async function uploadPJToDropbox(folderPath){
-  if(!S.pjFiles.length) return { uploaded:0, errors:[] };
-  const errors = [];
-  let uploaded = 0;
-  for(const file of S.pjFiles){
-    try{
-      const b64 = await pjToBase64(file);
-      const res = await fetch('https://abrenov35-opportunite.abrenov35.workers.dev', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Worker-Secret': 'abrenov35-secret-2025' },
-        body: JSON.stringify({
-          action: 'dropbox_upload',
-          path: folderPath + '/' + file.name,
-          content: b64,
-          mime: file.type
-        })
-      });
-      const data = await res.json();
-      if(data.success) uploaded++;
-      else errors.push(file.name);
-    }catch(e){ errors.push(file.name); }
-  }
-  return { uploaded, errors };
-}
-
 
 function toggleVoice(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -910,7 +875,7 @@ async function showSuccess(d){
     d.projet?`🔧 ${d.projet}`:'',
   ].filter(Boolean).join('<br>');
   showStep('success');
-  showToast('✅ Opportunité envoyée — création Dropbox traitée par AB-OPP','success',5000);
+  showToast('Transmission de l’opportunité demandée','success',5000);
 }
 
 /* ── MODAL EMAIL ── */
@@ -931,29 +896,6 @@ document.getElementById('confirmEmailBtn').addEventListener('click',async ()=>{
   const d = collectResult();
   await doSend(d);
 });
-
-/* ── DROPBOX ── */
-async function createDropboxFolder(d){
-  const name = [d.prenom, d.nom].filter(Boolean).join(' ');
-  if(!name){ console.log('Dropbox: nom manquant'); return { ok: false }; }
-  try {
-    const res = await fetch('https://abrenov35-opportunite.abrenov35.workers.dev', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Worker-Secret': 'abrenov35-secret-2025' },
-      body: JSON.stringify({
-        action: 'dropbox',
-        client_name: name,
-        city: d.ville || ''
-      })
-    });
-    const data = await res.json();
-    console.log('Dropbox result:', JSON.stringify(data));
-    return data;
-  } catch(e) {
-    console.log('Dropbox error:', e);
-    return { ok: false, error: e.message };
-  }
-}
 
 /* ── RESET ── */
 function reset(){
