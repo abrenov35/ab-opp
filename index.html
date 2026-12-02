@@ -230,6 +230,22 @@ html,body{background:var(--ab-bg)!important;color:var(--ab-text)!important;font-
 button,.analyze-btn,.primary-btn,.save-btn,.submit-btn,.result-actions button{background:linear-gradient(180deg,var(--ab-green),var(--ab-green-dark))!important;color:#fff!important;border:0!important;border-radius:8px!important;box-shadow:0 4px 10px rgba(5,100,58,.18)!important;font-family:inherit!important;font-weight:850!important}.analyze-btn,.primary-btn,.submit-btn{min-height:39px!important;font-size:12px!important;letter-spacing:.15px!important}.analyze-btn:after,.primary-btn:after,.submit-btn:after{content:""!important}.secondary-btn,.ghost-btn,.back-btn,.cancel-btn{background:#eef4f8!important;color:var(--ab-navy)!important;border:1px solid #d5dee9!important;box-shadow:none!important}.step-num,.badge,.status-badge,.pill{background:var(--ab-green-soft)!important;color:var(--ab-green)!important}.toast,.modal-content,.modal-card{border-radius:14px!important;font-family:inherit!important}
 .opp-action-row{display:flex!important;gap:10px!important;align-items:center!important;margin-top:8px!important}.opp-action-row .opp-pj-btn{flex:0 0 auto!important}.opp-action-row .analyze-btn,.opp-action-row .primary-btn,.opp-action-row .submit-btn{flex:1 1 auto!important;margin:0!important;width:auto!important}
 @media(max-width:600px){.main{padding:7px!important}.required-entry-card{padding:12px!important}.required-entry-card:before{font-size:13px!important;margin:0 0 10px!important;padding:0 0 8px!important}.required-entry-card:after{display:none}.required-entry-grid{gap:8px 10px!important}.opp-action-row{gap:7px!important}.opp-pj-btn{padding:10px 11px!important}.opp-pj-info{min-width:0!important;width:100%!important;flex-basis:100%!important}}
+
+@media (min-width: 700px) {
+  .main:has(#stepCapture:not(.hidden)) { max-width: 780px!important; padding: 18px 22px!important; box-sizing: border-box }
+  #stepCapture { padding: 0!important; border: 0!important; box-shadow: none!important; background: transparent!important }
+  #stepCapture .required-entry-card { padding: 18px 22px!important; border: 1px solid #d5dedf!important; border-radius: 12px!important; box-shadow: 0 3px 14px #13233f0c!important }
+  #stepCapture .required-entry-card:before { content: "Informations client"; color: #13233f; font-size: 17px; font-weight: 700; border-color: #e7e3da }
+  #stepCapture .required-entry-grid { grid-template-columns: repeat(4,minmax(0,1fr))!important; gap: 11px 16px!important }
+  #stepCapture .required-entry-grid label { font-size: 12px!important; font-weight: 650!important; text-transform: none!important; letter-spacing: 0!important }
+  #stepCapture label:has(:is(#quickTel,#quickEmail,#quickAdresse)) { grid-column: span 2!important }
+  #stepCapture label:has(:is(#quickTel2,#quickEmail2)) { grid-column: span 2!important }
+  #stepCapture label:has(:is(#quickCp,#quickVille)) { grid-column: span 1!important }
+  #stepCapture .required-entry-grid :is(input:not([type=file]),textarea) { width: 100%; min-width: 0; box-sizing: border-box; font-size: 14px!important; border-color: #c5d0da!important }
+  #stepCapture .opp-action-row { justify-content: flex-end; gap: 10px!important }
+  #stepCapture .opp-action-row button { flex: 0 1 auto!important; width: auto!important; min-height: 38px; padding-inline: 18px!important }
+  #stepCapture .opp-action-row .opp-pj-btn { color: #153f6b!important; background: white!important; border: 1px solid #b9c9d6!important; box-shadow: none!important }
+}
 </style></head>
 <body>
 
